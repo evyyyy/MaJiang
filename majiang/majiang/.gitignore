@@ -1,0 +1,56 @@
+# 微信开发者工具生成的项目配置文件
+project.config.json
+project.private.config.json
+
+# node_modules 依赖包
+node_modules/
+
+# dist 目录（如果你使用构建工具）
+dist/
+build/
+
+# npm 构建的相关文件
+miniprogram_npm/
+
+# 编译输出的文件
+*.log
+*.tmp
+*.cache
+
+# macOS 系统生成的文件
+.DS_Store
+
+# Windows 系统生成的文件
+Thumbs.db
+
+# 编辑器配置文件
+.vscode/
+.idea/
+
+# 如果使用的是 Typings 或者 TypeScript
+typings/
+*.d.ts
+
+# 本地环境配置
+.env
+.env.local
+.env.development
+.env.production
+
+# 微信开发者工具的云开发环境文件
+cloudfunctions/
+cloudbaserc.json
+
+# 自动生成的小程序插件文件
+plugin/
+plugin-private/
+plugin.json
+
+# 测试文件及相关输出
+coverage/
+test/
+*.test.js
+*.spec.js
+
+# Git 忽略相关配置
+.git/

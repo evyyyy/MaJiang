@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="card">
+    <view class="title">本局分数变化</view>
+    <block wx:for="{{deltaRows}}" wx:key="name">
+      <view class="row">
+        <text>{{item.name}}</text>
+        <text class="{{item.delta >= 0 ? 'plus' : 'minus'}}">{{item.delta >= 0 ? '+' : ''}}{{item.delta}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="title">结算明细</view>
+    <view class="line">{{winText}}</view>
+    <block wx:for="{{kongRows}}" wx:key="*this">
+      <view class="line">{{item}}</view>
+    </block>
+    <block wx:for="{{notes}}" wx:key="*this">
+      <view class="note">{{item}}</view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="title">更新后总分</view>
+    <block wx:for="{{players}}" wx:key="name">
+      <view class="row">
+        <text>{{item.name}}</text>
+        <text>{{item.score}}</text>
+      </view>
+    </block>
+  </view>
+
+  <button class="btn-primary" bindtap="onConfirm">确认入账</button>
+  <button class="btn-secondary" bindtap="onBackEdit">返回重填</button>
+</view>

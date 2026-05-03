@@ -1,0 +1,41 @@
+.page {
+  padding: 20rpx;
+}
+
+.card {
+  margin-bottom: 16rpx;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #e2e8f0;
+  padding: 10rpx 0;
+}
+
+.line {
+  margin-top: 8rpx;
+}
+
+.note {
+  margin-top: 8rpx;
+  color: #dc2626;
+}
+
+.plus {
+  color: #059669;
+}
+
+.minus {
+  color: #dc2626;
+}
+
+button {
+  margin-top: 14rpx;
+}

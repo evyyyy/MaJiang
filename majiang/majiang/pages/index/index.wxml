@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="header card">
+    <view class="title">四川麻将记分</view>
+    <view class="sub">4人局 · 起始100分 · 一局一胡</view>
+  </view>
+
+  <view class="card board">
+    <view class="section-title">当前总分</view>
+    <block wx:for="{{players}}" wx:key="id">
+      <view class="player-row">
+        <view class="name-text">{{item.name}}</view>
+        <view class="score">{{item.score}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="goNewRound">新开一局</button>
+    <button
+      class="btn-secondary"
+      bindtap="onUndoLastRound"
+      disabled="{{historyCount === 0}}"
+    >
+      撤销上一局
+    </button>
+    <button class="btn-secondary" bindtap="onResetGame">重置整局</button>
+  </view>
+</view>

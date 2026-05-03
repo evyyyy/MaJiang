@@ -1,0 +1,103 @@
+<view class="page">
+  <view wx:if="{{canEditNames}}" class="card">
+    <view class="label">玩家名称 (首局结算前可改)</view>
+    <block wx:for="{{players}}" wx:key="id">
+      <view class="name-edit-row">
+        <text>玩家{{index + 1}}</text>
+        <input class="name-input" value="{{item.name}}" data-index="{{index}}" bindblur="onPlayerNameInput" />
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="row switch-row">
+      <text>本局流局</text>
+      <switch checked="{{isDraw}}" bindchange="onToggleDraw" />
+    </view>
+  </view>
+
+  <block wx:if="{{!isDraw}}">
+    <view class="card">
+      <view class="label">胡牌玩家</view>
+      <view class="chips">
+        <block wx:for="{{players}}" wx:key="id">
+          <view
+            class="chip {{winnerId === item.id ? 'chip-active' : ''}}"
+            data-player-id="{{item.id}}"
+            bindtap="onWinnerTap"
+          >
+            {{item.name}}
+          </view>
+        </block>
+      </view>
+
+      <view class="label mt">胡牌类型</view>
+      <view class="chips">
+        <view class="chip {{winType === 'selfDraw' ? 'chip-active' : ''}}" data-type="selfDraw" bindtap="onWinTypeChange">自摸</view>
+        <view class="chip {{winType === 'robKong' ? 'chip-active' : ''}}" data-type="robKong" bindtap="onWinTypeChange">抢杠胡</view>
+      </view>
+
+      <view wx:if="{{winType === 'robKong'}}" class="mt">
+        <view class="label">被抢杠玩家</view>
+        <picker mode="selector" range="{{playerNames}}" bindchange="onRobbedFromChange">
+          <view class="picker">{{playerNameMap[robbedKongFromId] || '请选择'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="label">买马命中 (0-4)</view>
+      <view class="chips">
+        <block wx:for="{{bonusOptions}}" wx:key="*this">
+          <view class="chip {{bonusHits === item ? 'chip-active' : ''}}" data-value="{{item}}" bindtap="onBonusTap">{{item}}</view>
+        </block>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{!isDraw}}" class="card">
+    <view class="label">暗杠 / 补杠</view>
+    <block wx:for="{{players}}" wx:key="id">
+      <view class="kong-row">
+        <text>{{item.name}}</text>
+        <view class="stepper">
+          <button size="mini" data-list-name="concealed" data-index="{{index}}" data-step="-1" bindtap="onStepCount">-</button>
+          <text class="num">暗杠 {{concealed[index].count}}</text>
+          <button size="mini" data-list-name="concealed" data-index="{{index}}" data-step="1" bindtap="onStepCount">+</button>
+        </view>
+        <view class="stepper">
+          <button size="mini" data-list-name="added" data-index="{{index}}" data-step="-1" bindtap="onStepCount">-</button>
+          <text class="num">补杠 {{added[index].count}}</text>
+          <button size="mini" data-list-name="added" data-index="{{index}}" data-step="1" bindtap="onStepCount">+</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{!isDraw}}" class="card">
+    <view class="row">
+      <text class="label">明杠事件</text>
+      <button size="mini" bindtap="addExposedRow">+ 添加</button>
+    </view>
+
+    <block wx:for="{{exposed}}" wx:key="index">
+      <view class="exposed-row">
+        <picker mode="selector" range="{{playerNames}}" bindchange="onExposedPlayerChange" data-index="{{index}}">
+          <view class="picker">收分: {{playerNameMap[item.playerId]}}</view>
+        </picker>
+        <picker mode="selector" range="{{playerNames}}" bindchange="onExposedPayerChange" data-index="{{index}}">
+          <view class="picker">付分: {{playerNameMap[item.payerId]}}</view>
+        </picker>
+        <view class="stepper">
+          <button size="mini" data-list-name="exposed" data-index="{{index}}" data-step="-1" bindtap="onStepCount">-</button>
+          <text class="num">{{item.count}}</text>
+          <button size="mini" data-list-name="exposed" data-index="{{index}}" data-step="1" bindtap="onStepCount">+</button>
+        </view>
+        <button size="mini" data-index="{{index}}" bindtap="removeExposedRow">删除</button>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{errorMsg}}" class="error">{{errorMsg}}</view>
+  <button class="btn-primary submit" bindtap="onSubmit">计算本局</button>
+</view>
